@@ -1,0 +1,340 @@
+@extends('layouts.app')
+
+@section('title', 'Struktur Organisasi')
+
+@section('content')
+
+    <style>
+        /* =====================================
+       RESET AMAN
+    ===================================== */
+        body {
+            margin: 0;
+            padding: 0;
+            background: #fff;
+        }
+
+        /* =====================================
+       WRAPPER STRUKTUR
+    ===================================== */
+        .struktur-wrapper {
+            position: relative;
+            min-height: 100vh;
+            padding-top: 120px;
+            padding-bottom: 80px;
+        }
+
+        /* =====================================
+       BACKGROUND LOGO TENGAH
+    ===================================== */
+        .struktur-wrapper::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url("../img/logo-prokopim.png") no-repeat center;
+            background-size: 420px;
+            opacity: 0.06;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* =====================================
+       JUDUL
+    ===================================== */
+        .struktur-wrapper h2 {
+            text-align: center;
+            font-weight: 700;
+            color: #0d6efd;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* =====================================
+       TREE (FLOW NORMAL)
+    ===================================== */
+        .tree {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* =====================================
+       NODE
+    ===================================== */
+        .node {
+            background: #fff;
+            width: 200px;
+            padding: 3px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+        }
+
+        .node img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #0d6efd;
+            margin-bottom: 8px;
+        }
+
+        /* =====================================
+       TEXT
+    ===================================== */
+        .position {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0d6efd;
+        }
+
+        .name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nip {
+            font-size: 12px;
+            color: #555;
+        }
+
+        /* =====================================
+       GARIS
+    ===================================== */
+        .line-vertical {
+            width: 3px;
+            height: 30px;
+            background: #0d6efd;
+            margin: 12px auto;
+        }
+
+        .line-horizontal {
+            width: 600px;
+            height: 3px;
+            background: #0d6efd;
+            margin: 0 auto 20px;
+        }
+
+        /* =====================================
+       KASUBBAG ROW (3 SEJAJAR)
+    ===================================== */
+        .kasubag-row {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+        }
+
+        /* =====================================
+       ANGGOTA VERTIKAL
+    ===================================== */
+        .anggota-list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* =====================================
+       MOBILE (TETAP STRUKTUR SAMA)
+    ===================================== */
+        @media (max-width: 768px) {
+
+            .struktur-wrapper {
+                padding-top: 100px;
+            }
+
+            .struktur-wrapper::before {
+                background-size: 300px;
+            }
+
+            .kasubag-row {
+                gap: 40px;
+            }
+
+            .node {
+                width: 155px;
+                padding: 10px;
+            }
+
+            .node img {
+                width: 70px;
+                height: 70px;
+            }
+
+            .line-horizontal {
+                width: 90%;
+            }
+        }
+    </style>
+
+    <div class="container struktur-wrapper">
+
+        <h2 class="text-center fw-bold text-primary mb-5" style="position: relative; z-index: 1;">
+            Struktur Organisasi PROKOPIM
+        </h2>
+
+        <div class="tree">
+
+            <!-- KEPALA BAGIAN -->
+            <div class="node kepala-bagian">
+                <img src="{{ asset('struktur/kabag.png') }}" alt="Kepala Bagian">
+                <div class="position">Kepala Bagian</div>
+                <div class="name">Syahruddin, S. Sos</div>
+                <div class="nip">NIP 199700105 199303 1 009</div>
+            </div>
+
+            <!-- GARIS VERTICAL KE KASUBAG -->
+            <div class="line-vertical" style="height: 30px;"></div>
+
+            <!-- GARIS HORIZONTAL DENGAN 3 PANAH KE BAWAH -->
+            <div class="line-horizontal"></div>
+
+            <!-- KASUBAG -->
+            <div class="kasubag-row">
+
+                <!-- PROTOKOL -->
+                <div>
+                    <div class="node">
+                        <img src="{{ asset('struktur/didin.png') }}" alt="Kasubag Protokol">
+                        <div class="position">Kasubag Protokol</div>
+                        <div class="name">Didin Rohmanuddin, S. STP, M.A</div>
+                        <div class="nip">NIP 19920322 201507 1 002</div>
+                    </div>
+
+                    <div class="line-vertical" style="height: 20px;"></div>
+
+                    <div class="anggota-list">
+                        <div class="node">
+                            <img src="{{ asset('struktur/karmila.png') }}" alt="Anggota 1">
+                            <div class="position">Anggota</div>
+                            <div class="name">Karmila Dewi Ayudianingsih, S. E</div>
+                            <div class="nip">NIP 19800514 201001 2 018</div>
+                        </div>
+                        <div class="line-vertical" style="height: 20px;"></div>
+                        <div class="node">
+                            <img src="{{ asset('struktur/febby.png') }}" alt="Anggota 2">
+                            <div class="position">Anggota</div>
+                            <div class="name">Indah Febrianty</div>
+                            <div class="nip">NIP 19830206 201001 2 006</div>
+                        </div>
+                        <div class="line-vertical" style="height: 20px;"></div>
+                        <div class="node">
+                            <img src="{{ asset('struktur/iwan.png') }}" alt="Anggota 3">
+                            <div class="position">Anggota</div>
+                            <div class="name">Ihwan Syarif</div>
+                            <div class="nip">NIP 19830508 200901 1 013</div>
+                        </div>
+                        <div class="line-vertical" style="height: 20px;"></div>
+                        <div class="node">
+                            <img src="{{ asset('struktur/handa.png') }}" alt="Anggota 4">
+                            <div class="position">Anggota</div>
+                            <div class="name">Ani Handayani, S. I. Kom</div>
+                            <div class="nip">NIP 19950507 202506 2 003</div>
+                        </div>
+                        <div class="line-vertical" style="height: 20px;"></div>
+                        <div class="node">
+                            <img src="{{ asset('struktur/rahma.png') }}" alt="Anggota 5">
+                            <div class="position">Anggota</div>
+                            <div class="name">Rahmatullah Assyihabi, S. I. Kom</div>
+                            <div class="nip">NIP 20000421 202506 2 005</div>
+                        </div>
+                        <div class="line-vertical" style="height: 20px;"></div>
+                        <div class="node">
+                            <img src="{{ asset('struktur/edy.png') }}" alt="Anggota 6">
+                            <div class="position">Anggota</div>
+                            <div class="name">Edy Rahmat</div>
+                            <div class="nip">NIP 19810730 201001 1 013</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KOPIM -->
+                <div>
+                    <div class="node">
+                        <img src="{{ asset('struktur/yuni.png') }}" alt="Kasubag Kopim">
+                        <div class="position">Kasubbag Analis Kebijakan Ahli Muda</div>
+                        <div class="name">Yuni Handayani, S. IP, M. Ak</div>
+                        <div class="nip">NIP 19830320 201001 2 016</div>
+                    </div>
+
+                    <div class="line-vertical" style="height: 20px;"></div>
+
+                    <div class="anggota-list">
+                        <div class="node">
+                            <img src="{{ asset('struktur/geger.png') }}" alt="Anggota 1">
+                            <div class="position">Anggota</div>
+                            <div class="name">Geger Nuri, S. H</div>
+                            <div class="nip">NIP 19941120 201903 1 001</div>
+                        </div>
+                        <div class="line-vertical" style="height: 20px;"></div>
+                        <div class="node">
+                            <img src="{{ asset('struktur/astri.png') }}" alt="Anggota 2">
+                            <div class="position">Anggota</div>
+                            <div class="name">Astri Milawati</div>
+                            <div class="nip">NIP 19820306 201001 2 006</div>
+                        </div>
+                        <div class="line-vertical" style="height: 20px;"></div>
+                        <div class="node">
+                            <img src="{{ asset('struktur/indah.png') }}" alt="Anggota 3">
+                            <div class="position">Anggota</div>
+                            <div class="name">Indah Puspporini, S. Sos</div>
+                            <div class="nip">NIP 19820618 201501 2 001</div>
+                        </div>
+                        <div class="line-vertical" style="height: 20px;"></div>
+                        <div class="node">
+                            <img src="{{ asset('struktur/qiqi.png') }}" alt="Anggota 4">
+                            <div class="position">Anggota</div>
+                            <div class="name">Risky Asriana Jaelani, S. I. Kom</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOKPIM -->
+                <div>
+                    <div class="node">
+                        <img src="{{ asset('struktur/firman.png') }}" alt="Kasubag Dokpim">
+                        <div class="position">Kasubbag Analis Kebijakan Ahli Muda</div>
+                        <div class="name">Firmansyah, S. Ap</div>
+                        <div class="nip">NIP 19810628 201001 1 002</div>
+                    </div>
+
+                    <div class="line-vertical" style="height: 20px;"></div>
+
+                    <div class="anggota-list">
+                        <div class="node">
+                            <img src="{{ asset('struktur/ayu.png') }}" alt="Anggota 1">
+                            <div class="position">Anggota</div>
+                            <div class="name">Ayu Novitha, S. Sos, M. M. Inov</div>
+                            <div class="nip">NIP 19761107 200701 2 014</div>
+                        </div>
+                        <div class="line-vertical" style="height: 20px;"></div>
+                        <div class="node">
+                            <img src="{{ asset('struktur/ida.png') }}" alt="Anggota 2">
+                            <div class="position">Anggota</div>
+                            <div class="name">Ida Hamidah</div>
+                            <div class="nip">NIP 19800717 200801 2 024</div>
+                        </div>
+                        <div class="line-vertical" style="height: 20px;"></div>
+                        <div class="node">
+                            <img src="{{ asset('struktur/anderi.png') }}" alt="Anggota 3">
+                            <div class="position">Anggota</div>
+                            <div class="name">Anderi Ikraman, S. I. Kom</div>
+                            <div class="nip">NIP 333333</div>
+                        </div>
+                        <div class="line-vertical" style="height: 20px;"></div>
+                        <div class="node">
+                            <img src="{{ asset('struktur/wahyu.png') }}" alt="Anggota 4">
+                            <div class="position">Anggota</div>
+                            <div class="name">Wahyu Raman Maulana, S. E</div>
+                            <div class="nip">NIP 20000306 202521 1 044</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+@endsection
