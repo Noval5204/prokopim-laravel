@@ -10,7 +10,8 @@ return new class extends Migration {
         Schema::create('likes', function (Blueprint $table) {
             $table->id();
             $table->foreignId('berita_id')->constrained('beritas')->onDelete('cascade');
-            $table->string('ip_address');
+            $table->unsignedBigInteger('user_id')->nullable(); // opsional untuk user login
+            $table->string('session_id')->nullable(); // publik tanpa login
             $table->timestamps();
         });
     }

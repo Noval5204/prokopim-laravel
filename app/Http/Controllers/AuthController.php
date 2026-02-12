@@ -2,59 +2,93 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\User;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
+    // ================= LOGIN FORM =================
     public function showLogin()
     {
+        // Kalau sudah login, langsung ke dashboard
+        if (Auth::check()) {
+            return redirect()->route('dashboard.home');
+        }
+
         return view('auth.login');
     }
 
+    // ================= PROSES LOGIN =================
     public function login(Request $request)
     {
-        $credentials = $request->only('email', 'password');
-
-        if (Auth::attempt($credentials)) {
-            return redirect()->route('home');
-        }
-
-        return back()->with('error', 'Email atau password salah');
-    }
-
-    public function showRegister()
-    {
-        $adminCount = User::where('role', 'admin')->count();
-        $operatorCount = User::where('role', 'operator')->count();
-
-        return view('auth.register', compact('adminCount', 'operatorCount'));
-    }
-
-    public function register(Request $request)
-    {
         $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'role' => 'required|in:admin,operator',
-            'password' => 'required|string|min:6|confirmed',
+            'email' => 'required|email',
+            'password' => 'required',
         ]);
 
+        $user = User::where('email', $request->email)->first();
+
+        if (!$user || !Hash::check($request->password, $user->password)) {
+            return back()->with('error', 'Email atau password salah');
+        }
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect()->route('dashboard.home');
+    }
+
+    // ================= REGISTER FORM =================
+    public function showRegister()
+    {
+        // Jika admin sudah ada → register tidak bisa diakses
+        $adminExists = User::where('role', 'admin')->exists();
+
+        if ($adminExists) {
+            abort(404);
+        }
+
+        return view('auth.register');
+    }
+
+    // ================= PROSES REGISTER =================
+    public function register(Request $request)
+    {
+        // Cek apakah admin sudah ada
+        $adminExists = User::where('role', 'admin')->exists();
+
+        if ($adminExists) {
+            abort(404);
+        }
+
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required|email|unique:users',
+            'password' => 'required|min:6',
+        ]);
+
+        // Paksa hanya membuat admin pertama
         User::create([
             'name' => $request->name,
             'email' => $request->email,
-            'role' => $request->role,
             'password' => Hash::make($request->password),
+            'role' => 'admin',
         ]);
 
-        return redirect()->route('login')->with('success', 'Akun berhasil dibuat. Silakan login');
+        return redirect()->route('login')
+            ->with('success', 'Admin berhasil dibuat. Silakan login.');
     }
 
-    public function logout()
+    // ================= LOGOUT =================
+    public function logout(Request $request)
     {
         Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
         return redirect()->route('login');
     }
 }

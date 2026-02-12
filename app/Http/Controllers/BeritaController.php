@@ -8,23 +8,42 @@ use Illuminate\Support\Facades\Storage;
 
 class BeritaController extends Controller
 {
-    // ================= PUBLIC =================
+    /*
+    |=====================================================
+    | PUBLIK
+    |=====================================================
+    */
+
+    // List berita publik
     public function index()
     {
-        $beritas = Berita::latest()->get();
+        $beritas = Berita::withCount(['likes', 'comments'])
+            ->latest()
+            ->paginate(10);
+
         return view('berita.index', compact('beritas'));
     }
 
+    // Detail berita publik
     public function show($id)
     {
-        $berita = Berita::findOrFail($id);
+        $berita = Berita::with('comments')
+            ->withCount(['likes', 'comments'])
+            ->findOrFail($id);
+
         return view('berita.show', compact('berita'));
     }
 
-    // ================= DASHBOARD =================
+    /*
+    |=====================================================
+    | DASHBOARD (ADMIN)
+    |=====================================================
+    */
+
+    // 🔥 INI YANG KEMARIN BIKIN ERROR
     public function dashboardIndex()
     {
-        $beritas = Berita::latest()->get();
+        $beritas = Berita::latest()->paginate(10);
         return view('dashboard.berita.index', compact('beritas'));
     }
 
@@ -35,43 +54,36 @@ class BeritaController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'judul' => 'required',
-            'ulasan' => 'required',
-            'isi' => 'required',
-            'gambar' => 'nullable|image|max:2048'
+        $data = $request->validate([
+            'judul'   => 'required|string|max:255',
+            'ulasan'  => 'nullable|string|max:255',
+            'isi'     => 'required|string',
+            'gambar'  => 'nullable|image|max:2048',
         ]);
 
-        $gambar = null;
         if ($request->hasFile('gambar')) {
-            $gambar = $request->file('gambar')->store('berita', 'public');
+            $data['gambar'] = $request->file('gambar')->store('berita', 'public');
         }
 
-        Berita::create([
-            'judul' => $request->judul,
-            'ulasan' => $request->ulasan,
-            'isi' => $request->isi,
-            'gambar' => $gambar,
-        ]);
+        Berita::create($data);
 
-        return redirect()->route('dashboard.berita.index');
+        return redirect()
+            ->route('dashboard.berita.index')
+            ->with('success', 'Berita berhasil ditambahkan!');
     }
 
-    public function edit($id)
+    public function edit(Berita $berita)
     {
-        $berita = Berita::findOrFail($id);
         return view('dashboard.berita.edit', compact('berita'));
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, Berita $berita)
     {
-        $berita = Berita::findOrFail($id);
-
         $data = $request->validate([
-            'judul' => 'required',
-            'ulasan' => 'required',
-            'isi' => 'required',
-            'gambar' => 'nullable|image|max:2048'
+            'judul'   => 'required|string|max:255',
+            'ulasan'  => 'nullable|string|max:255',
+            'isi'     => 'required|string',
+            'gambar'  => 'nullable|image|max:2048',
         ]);
 
         if ($request->hasFile('gambar')) {
@@ -83,17 +95,21 @@ class BeritaController extends Controller
 
         $berita->update($data);
 
-        return redirect()->route('dashboard.berita.index');
+        return redirect()
+            ->route('dashboard.berita.index')
+            ->with('success', 'Berita berhasil diupdate!');
     }
 
-    public function destroy($id)
+    public function destroy(Berita $berita)
     {
-        $berita = Berita::findOrFail($id);
         if ($berita->gambar) {
             Storage::disk('public')->delete($berita->gambar);
         }
+
         $berita->delete();
 
-        return back();
+        return redirect()
+            ->route('dashboard.berita.index')
+            ->with('success', 'Berita berhasil dihapus!');
     }
 }

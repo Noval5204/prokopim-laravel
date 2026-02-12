@@ -3,19 +3,24 @@
 @section('title', 'Register')
 
 @section('content')
+
     <style>
-        /* PAGE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         .auth-page {
             position: relative;
             min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-family: 'Poppins', sans-serif;
             overflow: hidden;
         }
 
-        /* BACKGROUND */
         .auth-bg {
             position: absolute;
             inset: 0;
@@ -28,18 +33,15 @@
             object-fit: cover;
         }
 
-        /* OVERLAY */
         .auth-overlay {
             position: absolute;
             inset: 0;
-            background: rgba(0, 0, 0, 0.25);
-            /* lebih terang supaya background terlihat */
+            background: rgba(0, 0, 0, .55);
             z-index: -1;
         }
 
-        /* CARD */
         .auth-card {
-            width: 380px;
+            width: 400px;
             padding: 35px 30px;
             background: rgba(255, 255, 255, 0.18);
             backdrop-filter: blur(15px);
@@ -48,8 +50,6 @@
             text-align: center;
             color: #fff;
             animation: fadeIn .6s ease-out;
-            position: relative;
-            z-index: 1;
         }
 
         .auth-logo img {
@@ -62,8 +62,7 @@
             font-weight: 600;
         }
 
-        .form-group input,
-        .form-group select {
+        .form-group input {
             width: 100%;
             padding: 13px 16px;
             margin-bottom: 15px;
@@ -83,21 +82,26 @@
             cursor: pointer;
         }
 
-        .auth-link {
+        .auth-info {
             margin-top: 18px;
             font-size: 14px;
-        }
-
-        .auth-link a {
-            color: #00f2fe;
-            text-decoration: none;
+            opacity: .9;
         }
 
         .auth-error {
-            background: rgba(239, 68, 68, .25);
             padding: 10px;
             border-radius: 10px;
             margin-bottom: 15px;
+        }
+
+        .auth-error.error {
+            background: rgba(239, 68, 68, .25);
+            color: #ef4444;
+        }
+
+        .auth-error.success {
+            background: rgba(16, 185, 129, .25);
+            color: #10b981;
         }
 
         @keyframes fadeIn {
@@ -114,36 +118,34 @@
     </style>
 
     <div class="auth-page">
-        {{-- BACKGROUND --}}
+
         <div class="auth-bg">
-            <img src="{{ asset('bupati/kantor.jpg') }}" alt="Background Kantor">
+            <img src="{{ asset('bupati/istana.png') }}" alt="Background Kantor">
         </div>
 
-        {{-- OVERLAY --}}
         <div class="auth-overlay"></div>
 
-        {{-- REGISTER CARD --}}
         <div class="auth-card">
+
             <div class="auth-logo">
                 <img src="{{ asset('img/logo-prokopim.png') }}" alt="Logo Prokopim">
             </div>
 
-            <h2>Register</h2>
+            <h2>Register Admin</h2>
 
             {{-- ERROR --}}
-            @if(session('error'))
-                <div class="auth-error">{{ session('error') }}</div>
-            @endif
-            @if($errors->any())
-                <div class="auth-error">
-                    @foreach($errors->all() as $error)
-                        {{ $error }}<br>
-                    @endforeach
-                </div>
+            @if (session('error'))
+                <div class="auth-error error">{{ session('error') }}</div>
             @endif
 
-            <form method="POST" action="{{ route('register.post') }}">
+            {{-- SUCCESS --}}
+            @if (session('success'))
+                <div class="auth-error success">{{ session('success') }}</div>
+            @endif
+
+            <form method="POST" action="{{ route('register') }}">
                 @csrf
+
                 <div class="form-group">
                     <input type="text" name="name" placeholder="Nama Lengkap" required>
                 </div>
@@ -153,31 +155,20 @@
                 </div>
 
                 <div class="form-group">
-                    <select name="role" required>
-                        <option value="">Pilih Role</option>
-                        @if($adminCount < 1)
-                            <option value="admin">Admin</option>
-                        @endif
-                        @if($operatorCount < 3)
-                            <option value="operator">Operator</option>
-                        @endif
-                    </select>
-                </div>
-
-                <div class="form-group">
                     <input type="password" name="password" placeholder="Password" required>
                 </div>
 
-                <div class="form-group">
-                    <input type="password" name="password_confirmation" placeholder="Konfirmasi Password" required>
-                </div>
-
-                <button type="submit">Register</button>
+                <button type="submit">Daftar Admin</button>
             </form>
 
-            <p class="auth-link">
-                Sudah punya akun? <a href="{{ route('login') }}">Login</a>
+            <p class="auth-info">
+                Sudah punya akun?
+                <a href="{{ route('login') }}" style="color:#00f2fe; text-decoration:underline;">
+                    Login di sini
+                </a>
             </p>
+
         </div>
     </div>
+
 @endsection

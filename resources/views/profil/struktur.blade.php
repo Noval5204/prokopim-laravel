@@ -6,165 +6,292 @@
 
     <style>
         /* =====================================
-       RESET AMAN
-    ===================================== */
+               RESET GLOBAL
+            ===================================== */
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
         body {
             margin: 0;
             padding: 0;
+            width: 100%;
+            overflow-x: hidden;
             background: #fff;
         }
 
         /* =====================================
-       WRAPPER STRUKTUR
-    ===================================== */
-        .struktur-wrapper {
-            position: relative;
-            min-height: 100vh;
-            padding-top: 120px;
-            padding-bottom: 80px;
+               CONTAINER GLOBAL
+            ===================================== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 12px;
         }
 
         /* =====================================
-       BACKGROUND LOGO TENGAH
-    ===================================== */
+               STRUKTUR WRAPPER
+            ===================================== */
+        .struktur-wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            padding: 90px 0 160px;
+            overflow-x: hidden;
+            isolation: isolate;
+        }
+
         .struktur-wrapper::before {
             content: "";
             position: absolute;
             inset: 0;
-            background: url("../img/logo-prokopim.png") no-repeat center;
-            background-size: 420px;
-            opacity: 0.06;
+            background: url("../img/logo-prokopim.png") no-repeat center top;
+            background-size: 220px;
+            opacity: 0.05;
             z-index: 0;
             pointer-events: none;
         }
 
         /* =====================================
-       JUDUL
-    ===================================== */
+               JUDUL
+            ===================================== */
         .struktur-wrapper h2 {
             text-align: center;
             font-weight: 700;
             color: #0d6efd;
-            margin-bottom: 60px;
+            margin-bottom: 36px;
             position: relative;
             z-index: 2;
         }
 
         /* =====================================
-       TREE (FLOW NORMAL)
-    ===================================== */
+               TREE
+            ===================================== */
         .tree {
             position: relative;
             z-index: 2;
             display: flex;
             flex-direction: column;
             align-items: center;
+            width: 100%;
         }
 
         /* =====================================
-       NODE
-    ===================================== */
+               NODE
+            ===================================== */
         .node {
             background: #fff;
-            width: 200px;
-            padding: 3px;
-            border-radius: 25px;
+            width: 140px;
+            padding: 8px 6px;
+            border-radius: 18px;
             text-align: center;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, .12);
         }
 
         .node img {
-            width: 90px;
-            height: 90px;
+            width: 60px;
+            height: 60px;
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid #0d6efd;
-            margin-bottom: 8px;
+            display: block;
+            margin: 0 auto 6px;
         }
 
         /* =====================================
-       TEXT
-    ===================================== */
+               TEXT
+            ===================================== */
         .position {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
             color: #0d6efd;
         }
 
         .name {
-            font-size: 14px;
-            font-weight: 500;
+            font-size: 12px;
+            line-height: 1.2;
         }
 
         .nip {
-            font-size: 12px;
+            font-size: 11px;
             color: #555;
         }
 
         /* =====================================
-       GARIS
-    ===================================== */
+               GARIS
+            ===================================== */
         .line-vertical {
-            width: 3px;
-            height: 30px;
+            width: 2px;
+            height: 18px;
             background: #0d6efd;
-            margin: 12px auto;
+            margin: 6px auto;
         }
 
         .line-horizontal {
-            width: 600px;
-            height: 3px;
+            width: 100%;
+            max-width: 420px;
+            height: 2px;
             background: #0d6efd;
-            margin: 0 auto 20px;
+            margin: 0 auto 18px;
         }
 
         /* =====================================
-       KASUBBAG ROW (3 SEJAJAR)
-    ===================================== */
+               KEPALA BAGIAN
+            ===================================== */
+        .kepala-bagian {
+            width: 160px;
+        }
+
+        /* =====================================
+               KASUBBAG ROW (INTI MASALAH)
+            ===================================== */
         .kasubag-row {
             display: flex;
-            justify-content: center;
-            gap: 80px;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 10px;
+            width: 100%;
         }
 
-        /* =====================================
-       ANGGOTA VERTIKAL
-    ===================================== */
-        .anggota-list {
+        /* SETIAP KOLOM KASUBBAG */
+        .kasubag-row>div {
+            flex: 1;
+            min-width: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
         /* =====================================
-       MOBILE (TETAP STRUKTUR SAMA)
-    ===================================== */
+               ANGGOTA (AMAN 100%)
+            ===================================== */
+        .anggota-list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .anggota-list .node {
+            margin-bottom: 12px;
+        }
+
+        /* =====================================
+               FOOTER
+            ===================================== */
+        .gov-footer {
+            background-image: url("../img/kantor.jpg");
+            background-repeat: no-repeat;
+            background-position: center bottom;
+            background-size: cover;
+            color: #fff;
+            position: relative;
+            isolation: isolate;
+        }
+
+        .gov-footer::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(77, 77, 77, .88);
+            z-index: 0;
+        }
+
+        .gov-footer-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: auto;
+            padding: 28px 20px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 28px;
+        }
+
+        .gov-footer-bottom {
+            background: rgba(0, 0, 0, .25);
+            text-align: center;
+            padding: 8px 20px;
+            font-size: 12px;
+        }
+
         @media (max-width: 768px) {
 
-            .struktur-wrapper {
-                padding-top: 100px;
+            .container {
+                padding: 0 6px;
             }
 
-            .struktur-wrapper::before {
-                background-size: 300px;
-            }
-
+            /* ================= TREE TETAP 3 KOLOM ================= */
             .kasubag-row {
-                gap: 40px;
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 4px;
+                /* 🔑 dipersempit */
+                width: 100%;
             }
 
+            .kasubag-row>div {
+                flex: 1;
+                min-width: 0;
+            }
+
+            /* ================= NODE DIPERKECIL AGAR MUAT ================= */
             .node {
-                width: 155px;
-                padding: 10px;
+                width: 104px;
+                /* 🔥 KUNCI UTAMA */
+                padding: 6px 4px;
+                border-radius: 12px;
             }
 
             .node img {
-                width: 70px;
-                height: 70px;
+                width: 42px;
+                height: 42px;
+                margin-bottom: 4px;
             }
 
+            /* ================= TEXT DIKOMPRES ================= */
+            .position {
+                font-size: 9.5px;
+                line-height: 1.1;
+            }
+
+            .name {
+                font-size: 10px;
+                line-height: 1.15;
+            }
+
+            .nip {
+                font-size: 9px;
+                line-height: 1.1;
+            }
+
+            /* ================= GARIS DISAMAKAN ================= */
             .line-horizontal {
-                width: 90%;
+                max-width: 260px;
+                height: 2px;
+                margin-bottom: 14px;
+            }
+
+            .line-vertical {
+                height: 14px;
+                width: 2px;
+            }
+
+            /* ================= ANGGOTA ================= */
+            .anggota-list {
+                margin-top: 6px;
+            }
+
+            .anggota-list .node {
+                margin-bottom: 10px;
+            }
+
+            /* ================= FOOTER ================= */
+            .gov-footer-container {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -321,7 +448,7 @@
                             <img src="{{ asset('struktur/anderi.png') }}" alt="Anggota 3">
                             <div class="position">Anggota</div>
                             <div class="name">Anderi Ikraman, S. I. Kom</div>
-                            <div class="nip">NIP 333333</div>
+                            <div class="nip">NIP 19810507 202521 1 080</div>
                         </div>
                         <div class="line-vertical" style="height: 20px;"></div>
                         <div class="node">

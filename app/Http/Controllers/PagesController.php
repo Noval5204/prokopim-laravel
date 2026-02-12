@@ -20,20 +20,47 @@ class PagesController extends Controller
             'teks' => 'Selamat Datang di Website Resmi Bagian Protokol dan Komunikasi Pimpinan.'
         ];
 
-        $beritas = Berita::whereNotNull('gambar')
+        $beritas = Berita::withCount(['likes', 'comments'])
             ->latest()
             ->take(5)
             ->get();
 
-        return view('beranda', compact('sliderGambar','sambutan','beritas'));
+        return view('beranda', compact(
+            'sliderGambar',
+            'sambutan',
+            'beritas'
+        ));
     }
 
-    // Profil
-    public function gambaranUmum() { return view('profil.gambaran-umum'); }
-    public function tugasFungsi() { return view('profil.tugas-fungsi'); }
-    public function visiMisi() { return view('profil.visi-misi'); }
-    public function struktur() { return view('profil.struktur'); }
+    // ================= PROFIL =================
+    public function gambaranUmum()
+    {
+        return view('profil.gambaran-umum');
+    }
 
-    public function layanan() { return view('layanan'); }
-    public function kontak() { return view('kontak'); }
+    public function tugasFungsi()
+    {
+        return view('profil.tugas-fungsi');
+    }
+
+    public function visiMisi()
+    {
+        return view('profil.visi-misi');
+    }
+
+    public function struktur()
+    {
+        return view('profil.struktur');
+    }
+
+    // ================= LAINNYA =================
+    public function layanan()
+    {
+        return view('layanan');
+    }
+
+    public function kontak()
+    {
+        return view('kontak');
+    }
 }

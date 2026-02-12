@@ -1,106 +1,316 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | Bagian Protokol dan Komunikasi Pimpinan</title>
+    <title>@yield('title', 'Dashboard') | BAGIAN PROTOKOL DAN KOMUNIKASI PIMPINAN SETDA KABUPATEN SUMBAWA</title>
 
-    <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
     <style>
+        /* ================= RESET ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: 'Times New Roman', Times, serif;
             background: #f4f6f9;
             color: #1f2937;
         }
 
+        /* ================= HEADER ================= */
         header {
             background: #fff;
             border-bottom: 4px solid #c62828;
-            padding: 12px 28px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, .08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 16px 28px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            position: relative;
+            /* 🔑 kunci menu turun */
         }
 
-        header h1 {
+        /* ================= BRAND ================= */
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 48px;
+        }
+
+        .brand h1 {
             font-size: 18px;
             font-weight: 700;
             color: #0f2a44;
         }
 
-        nav a {
-            margin-left: 16px;
-            color: #0f2a44;
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        nav a:hover {
-            color: #c62828;
-        }
-
-        main {
-            max-width: 1100px;
-            margin: 40px auto;
-        }
-
-        .dashboard-buttons {
+        /* ================= NAV DESKTOP ================= */
+        nav.nav-menu {
             display: flex;
-            flex-wrap: wrap;
+            align-items: center;
             gap: 20px;
         }
 
-        .dashboard-buttons a {
-            display: inline-block;
-            padding: 16px 24px;
-            background: #c62828;
-            color: #fff;
-            border-radius: 10px;
-            text-decoration: none;
+        nav.nav-menu a,
+        nav.nav-menu span {
+            color: #0f2a44;
             font-weight: 600;
-            transition: all 0.3s;
+            font-size: 15px;
+            text-decoration: none;
+            cursor: pointer;
+            position: relative;
         }
 
-        .dashboard-buttons a:hover {
-            background: #a81f1f;
+        /* ================= DROPDOWN DESKTOP ================= */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            background: #fff;
+            min-width: 220px;
+            border-radius: 10px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, .15);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: .3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dropdown-content a {
+            padding: 10px 16px;
+            font-size: 14px;
+            color: #0f2a44;
+        }
+
+        .dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* ================= HAMBURGER ================= */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+        }
+
+        .hamburger div {
+            width: 26px;
+            height: 3px;
+            background: #0f2a44;
+        }
+
+        /* ================= MOBILE ================= */
+        @media (max-width: 768px) {
+
+            .hamburger {
+                display: flex;
+            }
+
+            nav.nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #fff;
+                flex-direction: column;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height .35s ease;
+                border-top: 1px solid rgba(198, 40, 40, .4);
+                z-index: 1500;
+            }
+
+            nav.nav-menu.active {
+                max-height: 1200px;
+            }
+
+            nav.nav-menu a,
+            nav.nav-menu span {
+                padding: 14px 0;
+                text-align: center;
+                border-bottom: 1px solid #eee;
+                display: block;
+            }
+
+            /* dropdown mobile */
+            .dropdown-content {
+                position: static;
+                max-height: 0;
+                overflow: hidden;
+                box-shadow: none;
+                transition: max-height .3s ease;
+            }
+
+            .dropdown.active .dropdown-content {
+                max-height: 400px;
+            }
+        }
+
+        /* ================= MAIN ================= */
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 40px 20px;
         }
     </style>
 </head>
+
 <body>
+
     <header>
-        <h1>Dashboard - {{ $user->role === 'admin' ? 'Admin' : 'Operator' }}</h1>
-        <nav>
-            <span>{{ $user->name }} ({{ $user->role }})</span>
-            <form action="{{ route('logout') }}" method="POST" style="display:inline-block;">
-                @csrf
-                <button type="submit" style="border:none;background:none;color:#c62828;font-weight:600;cursor:pointer;">Logout</button>
-            </form>
-        </nav>
+        <div class="header-container">
+
+            <div class="brand">
+                <img src="{{ asset('img/logo-prokopim.png') }}">
+                <h1>BAGIAN PROTOKOL DAN KOMUNIKASI PIMPINAN</h1>
+            </div>
+
+            <div class="hamburger" id="hamburger">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="{{ route('dashboard.home') }}">Beranda Dashboard</a>
+
+                <div class="dropdown">
+                    <span>Berita ▾</span>
+                    <div class="dropdown-content">
+                        <a href="{{ route('dashboard.berita.index') }}">Daftar Berita</a>
+                        <a href="{{ route('dashboard.berita.create') }}">➕ Tambah Berita</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <span>Pidato ▾</span>
+                    <div class="dropdown-content">
+                        <a href="{{ route('dashboard.pidato.index') }}">Daftar Pidato</a>
+                        <a href="{{ route('dashboard.pidato.create') }}">➕ Tambah Pidato</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <span>Galeri ▾</span>
+                    <div class="dropdown-content">
+                        <a href="{{ route('dashboard.galeri.foto.index') }}">Daftar Foto</a>
+                        <a href="{{ route('dashboard.galeri.foto.create') }}">➕ Tambah Foto</a>
+                        <a href="{{ route('dashboard.galeri.video.index') }}">Daftar Video</a>
+                        <a href="{{ route('dashboard.galeri.video.create') }}">➕ Tambah Video</a>
+                    </div>
+                </div>
+
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button class="btn btn-sm btn-danger mt-2">Logout</button>
+                </form>
+            </nav>
+
+        </div>
     </header>
 
     <main>
-        <h2>Menu Dashboard</h2>
-        <div class="dashboard-buttons">
-            <!-- Tambah Berita -->
-            <a href="{{ route('dashboard.berita.create') }}">➕ Tambah Berita</a>
+        @yield('content')
 
-            <!-- Tambah Pidato -->
-            <a href="{{ route('dashboard.pidato.create') }}">➕ Tambah Pidato</a>
+        {{-- ================== KOLom KOMENTAR ================== --}}
+        @isset($berita)
+            <section id="komentar" class="mt-5">
+                <h2 class="mb-4">💬 Komentar</h2>
 
-            <!-- Tambah Galeri Foto -->
-            <a href="{{ route('dashboard.galeri.foto.create') }}">➕ Tambah Foto</a>
+                {{-- Pesan sukses --}}
+                @if(session('success'))
+                    <div class="alert alert-success">{{ session('success') }}</div>
+                @endif
 
-            <!-- Tambah Galeri Video -->
-            <a href="{{ route('dashboard.galeri.video.create') }}">➕ Tambah Video</a>
-        </div>
+                {{-- Form komentar --}}
+                <form action="{{ route('berita.comment', $berita->id) }}" method="POST" class="mb-4">
+                    @csrf
+                    <div class="mb-3">
+                        <label for="nama" class="form-label">Nama:</label>
+                        <input type="text" name="nama" id="nama" class="form-control" required>
+                    </div>
 
-        <hr style="margin:40px 0;">
+                    <div class="mb-3">
+                        <label for="komentar" class="form-label">Komentar:</label>
+                        <textarea name="komentar" id="komentar" rows="3" class="form-control" required></textarea>
+                    </div>
 
-        <h3>Ringkasan Data</h3>
-        <p>Di sini bisa ditampilkan statistik singkat: jumlah berita, pidato, galeri foto/video, dll.</p>
+                    <button type="submit" class="btn btn-primary">Kirim Komentar</button>
+                </form>
+
+                {{-- Daftar komentar --}}
+                <div class="list-group">
+                    @forelse($berita->comments as $comment)
+                        <div class="list-group-item mb-2 shadow-sm rounded">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <strong>{{ $comment->nama }}</strong>
+                                <small class="text-muted">{{ $comment->created_at->diffForHumans() }}</small>
+                            </div>
+                            <p class="mb-0">{{ $comment->komentar }}</p>
+                        </div>
+                    @empty
+                        <p class="text-muted">Belum ada komentar. Jadilah yang pertama!</p>
+                    @endforelse
+                </div>
+            </section>
+        @endisset
     </main>
+
+    <footer class="gov-footer">
+        {{-- Footer kamu tetap sama --}}
+        <!-- ... sama seperti sebelumnya ... -->
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('navMenu');
+
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+
+            document.querySelectorAll('.dropdown > span').forEach(span => {
+                span.addEventListener('click', function (e) {
+                    if (window.innerWidth <= 768) {
+                        e.preventDefault();
+                        this.parentElement.classList.toggle('active');
+                    }
+                });
+            });
+
+        });
+    </script>
+
+    @yield('scripts')
 </body>
+
 </html>

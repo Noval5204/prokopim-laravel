@@ -15,4 +15,15 @@ class Berita extends Model
         'isi',
         'gambar',
     ];
+
+    public function likes()
+    {
+        return $this->hasMany(Like::class);
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class)->latest();
+    }
+
 }

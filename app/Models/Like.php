@@ -2,14 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Like extends Model
 {
-    use HasFactory;
-
-    protected $fillable = ['berita_id'];
+    protected $fillable = ['berita_id', 'ip_address'];
 
     public function berita()
     {

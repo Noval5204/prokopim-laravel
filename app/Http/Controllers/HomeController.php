@@ -8,7 +8,11 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $beritas = Berita::latest()->take(9)->get();
+        $beritas = Berita::withCount(['likes', 'comments'])
+            ->latest()
+            ->take(9)
+            ->get();
+
 
         $sambutan = [
             'foto' => 'images/kabag.jpg',
@@ -28,6 +32,10 @@ class HomeController extends Controller
             'slide/slide9.jpg',
         ];
 
-        return view('beranda', compact('beritas', 'sambutan', 'sliderGambar'));
+        return view('beranda', compact(
+            'beritas',
+            'sambutan',
+            'sliderGambar'
+        ));
     }
 }

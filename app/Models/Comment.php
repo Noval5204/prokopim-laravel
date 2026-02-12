@@ -2,18 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Comment extends Model
 {
-    use HasFactory;
-
-    protected $fillable = [
-        'berita_id',
-        'nama',
-        'isi'
-    ];
+    protected $fillable = ['berita_id', 'nama', 'komentar'];
 
     public function berita()
     {

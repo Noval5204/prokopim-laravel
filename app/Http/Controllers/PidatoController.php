@@ -8,16 +8,35 @@ use Illuminate\Support\Facades\Storage;
 
 class PidatoController extends Controller
 {
+    // ================= PUBLIK =================
+    public function publicIndex(Request $request)
+    {
+        $query = Pidato::query();
+
+        if ($request->filled('tahun')) {
+            $query->where('tahun', $request->tahun);
+        }
+
+        if ($request->filled('bulan')) {
+            $query->where('bulan', str_pad($request->bulan, 2, '0', STR_PAD_LEFT));
+        }
+
+        $pidatos = $query->orderBy('tanggal', 'desc')->get();
+
+        return view('pidato.index', compact('pidatos'));
+    }
+
+    // ================= DASHBOARD =================
     public function index(Request $request)
     {
         $query = Pidato::query();
 
-        if ($request->tahun) {
+        if ($request->filled('tahun')) {
             $query->where('tahun', $request->tahun);
         }
 
-        if ($request->bulan) {
-            $query->where('bulan', $request->bulan);
+        if ($request->filled('bulan')) {
+            $query->where('bulan', str_pad($request->bulan, 2, '0', STR_PAD_LEFT));
         }
 
         $pidatos = $query->orderBy('tanggal', 'desc')->get();
@@ -48,7 +67,8 @@ class PidatoController extends Controller
             'file_pidato' => $path,
         ]);
 
-        return redirect()->route('pidato.index')->with('success', 'Pidato berhasil diupload');
+        return redirect()->route('dashboard.pidato.index')
+            ->with('success', 'Pidato berhasil diupload');
     }
 
     public function edit(Pidato $pidato)
@@ -64,29 +84,31 @@ class PidatoController extends Controller
             'file_pidato' => 'nullable|mimes:doc,docx,pdf|max:10240',
         ]);
 
-        $pidato->judul = $request->judul;
-        $pidato->tanggal = $request->tanggal;
-        $pidato->tahun = date('Y', strtotime($request->tanggal));
-        $pidato->bulan = date('m', strtotime($request->tanggal));
+        $pidato->update([
+            'judul' => $request->judul,
+            'tanggal' => $request->tanggal,
+            'tahun' => date('Y', strtotime($request->tanggal)),
+            'bulan' => date('m', strtotime($request->tanggal)),
+        ]);
 
         if ($request->file('file_pidato')) {
-            $path = $request->file('file_pidato')->store('pidato', 'public');
-            $pidato->file_pidato = $path;
+            Storage::disk('public')->delete($pidato->file_pidato);
+
+            $pidato->update([
+                'file_pidato' => $request->file('file_pidato')->store('pidato', 'public')
+            ]);
         }
 
-        $pidato->save();
-
-        return redirect()->route('pidato.index')->with('success', 'Pidato berhasil diperbarui');
+        return redirect()->route('dashboard.pidato.index')
+            ->with('success', 'Pidato berhasil diperbarui');
     }
 
     public function destroy(Pidato $pidato)
     {
-        if ($pidato->file_pidato && Storage::disk('public')->exists($pidato->file_pidato)) {
-            Storage::disk('public')->delete($pidato->file_pidato);
-        }
-
+        Storage::disk('public')->delete($pidato->file_pidato);
         $pidato->delete();
 
-        return redirect()->route('pidato.index')->with('success', 'Pidato berhasil dihapus');
+        return redirect()->route('dashboard.pidato.index')
+            ->with('success', 'Pidato berhasil dihapus');
     }
 }
